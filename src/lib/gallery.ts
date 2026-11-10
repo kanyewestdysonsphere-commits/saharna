@@ -17,9 +17,3 @@ export const albums: Album[] = albumKeys.map((key) => ({
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, module]) => module.default),
 }));
-
-/** The widest landscape photo of the whole complex, used on the home page. */
-export const heroPhoto = albums
-  .flatMap((a) => a.photos)
-  .filter((p) => p.width > p.height)
-  .sort((a, b) => b.width - a.width)[0]!;

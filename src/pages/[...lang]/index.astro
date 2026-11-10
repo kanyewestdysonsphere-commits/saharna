@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
+import hero from "@/assets/hero.webp";
 import PostList from "@/components/PostList.astro";
 import Base from "@/layouts/Base.astro";
 import { allLangs, href, langOf, t } from "@/i18n";
-import { heroPhoto } from "@/lib/gallery";
 import { getPosts } from "@/lib/posts";
 import { mapLink, site, telHref } from "@/site";
 
@@ -22,7 +22,7 @@ const actions = [
 
 <Base {lang} path="/">
   <section class="hero">
-    <Image src={heroPhoto} alt="" widths={[800, 1200]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Image src={hero} alt="" widths={[800, 1200, 1800, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="container">
       <h1>{t(lang, "site.title")}</h1>
       <p>{t(lang, "home.heroTitle")}</p>
@@ -35,16 +35,14 @@ const actions = [
       <h2>{t(lang, "home.welcomeTitle")}</h2>
       <p class="lead intro">{t(lang, "home.welcomeLead")}</p>
       <ul class="cards">
-        {
-          actions.map((a) => (
-            <li>
-              <a class="card" href={href(a.path, lang)}>
-                <h3>{t(lang, a.title)}</h3>
-                <p>{t(lang, a.sub)}</p>
-              </a>
-            </li>
-          ))
-        }
+        {actions.map((a) => (
+          <li>
+            <a class="card" href={href(a.path, lang)}>
+              <h3>{t(lang, a.title)}</h3>
+              <p>{t(lang, a.sub)}</p>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -54,9 +52,15 @@ const actions = [
       <h2>{t(lang, "home.saintTitle")}</h2>
       <p class="lead intro">{t(lang, "home.saintLead")}</p>
       <p class="links">
-        <a class="btn" href={href("/macarie/", lang)}>{t(lang, "page.macarie")}</a>
-        <a class="btn" href={href("/moastele/", lang)}>{t(lang, "page.moastele")}</a>
-        <a class="btn" href={href("/acatistul/", lang)}>{t(lang, "page.acatistul")}</a>
+        <a class="btn" href={href("/macarie/", lang)}>
+          {t(lang, "page.macarie")}
+        </a>
+        <a class="btn" href={href("/moastele/", lang)}>
+          {t(lang, "page.moastele")}
+        </a>
+        <a class="btn" href={href("/acatistul/", lang)}>
+          {t(lang, "page.acatistul")}
+        </a>
       </p>
     </div>
   </section>
@@ -65,7 +69,11 @@ const actions = [
     <div class="container">
       <h2>{t("ro", "home.newsTitle")}</h2>
       <PostList posts={latest} />
-      <p class="all"><a class="btn" href="/posts/">{t("ro", "home.allNews")}</a></p>
+      <p class="all">
+        <a class="btn" href="/posts/">
+          {t("ro", "home.allNews")}
+        </a>
+      </p>
     </div>
   </section>
 
@@ -78,8 +86,12 @@ const actions = [
           <a href={telHref(site.phones.secretariat)}>{site.phones.secretariat}</a> · {t(lang, "contact.secretariat")}
         </p>
         <p class="links">
-          <a class="btn primary" href={href("/cum-de-ajuns/", lang)}>{t(lang, "page.cum-de-ajuns")}</a>
-          <a class="btn" href={mapLink} rel="noopener">{t(lang, "directions.openMap")}</a>
+          <a class="btn primary" href={href("/cum-de-ajuns/", lang)}>
+            {t(lang, "page.cum-de-ajuns")}
+          </a>
+          <a class="btn" href={mapLink} rel="noopener">
+            {t(lang, "directions.openMap")}
+          </a>
         </p>
       </div>
     </div>
