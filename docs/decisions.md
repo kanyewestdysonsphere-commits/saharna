@@ -26,6 +26,7 @@
 - "Today's services" is marked in the browser, since the site is static.
 
 ## Open
+- Calendar: `src/assets/preview/calendar.png` is a screenshot of the calendar.ortodox.md widget (taken 2026-11-10), shown on the schedule page by `CalendarPreview.astro` so the client can preview it. Decide: live widget, link only, or our own calendar. Then delete the screenshot and the component.
 - Hosting: not decided (Cloudflare Pages is the likely target; `_redirects` is in Cloudflare format).
 - Online pomelnic form backend.
 - The photo originals live outside the repo in `~/Projects/msaharna-archive` (2.5 GB, not committed).

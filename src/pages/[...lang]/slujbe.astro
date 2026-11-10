@@ -1,4 +1,5 @@
 ---
+import CalendarPreview from "@/components/CalendarPreview.astro";
 import Page from "@/layouts/Page.astro";
 import { allLangs, langOf, t } from "@/i18n";
 import { pick, schedule } from "@/lib/schedule";
@@ -8,10 +9,10 @@ export const getStaticPaths = allLangs;
 const lang = langOf(Astro.params.lang);
 ---
 
-<Page {lang} path="/slujbe/" title={t(lang, "page.slujbe")} lead={t(lang, "schedule.lead")}>
-  <div class="days">
-    {
-      schedule.map((day) => (
+<Page {lang} path="/slujbe/" title={t(lang, "page.slujbe")} lead={t(lang, "schedule.lead")} wide>
+  <div class="layout">
+    <div class="days">
+      {schedule.map((day) => (
         <section class="day" data-day={day.key}>
           <h2>{t(lang, day.label)}</h2>
           {day.blocks.map((block) => (
@@ -31,20 +32,45 @@ const lang = langOf(Astro.params.lang);
             </>
           ))}
         </section>
-      ))
-    }
+      ))}
+    </div>
+    <CalendarPreview {lang} />
   </div>
   <p class="caveat">{t(lang, "schedule.caveat")}</p>
 </Page>
 
 <script>
   // Mark today's column. The site is static, so "today" is worked out in the visitor's browser, in Moldovan time.
-  const names: Record<string, string> = { Mon: "monWed", Tue: "monWed", Wed: "monWed", Thu: "thu", Fri: "fri", Sat: "sat", Sun: "sun" };
-  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Europe/Chisinau" }).format(new Date());
+  const names: Record<string, string> = {
+    Mon: "monWed",
+    Tue: "monWed",
+    Wed: "monWed",
+    Thu: "thu",
+    Fri: "fri",
+    Sat: "sat",
+    Sun: "sun",
+  };
+  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Europe/Chisinau" }).format(
+    new Date(),
+  );
   document.querySelector(`[data-day="${names[weekday]}"]`)?.setAttribute("data-today", "");
 </script>
 
 <style>
+  .layout {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  .layout :global(.calendar) {
+    order: 2;
+  }
+  @media (min-width: 62rem) {
+    .layout {
+      grid-template-columns: minmax(0, 40rem) 246px;
+      justify-content: space-between;
+    }
+  }
   .days {
     display: grid;
     gap: 1rem;

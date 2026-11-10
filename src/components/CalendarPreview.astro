@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import calendar from "@/assets/preview/calendar.png";
+import { t, type Lang } from "@/i18n";
+
+/**
+ * TEMPORARY. A screenshot of the calendar.ortodox.md widget so the client can see the page with a calendar.
+ * Replace with the live widget or our own calendar once that is decided (docs/decisions.md).
+ */
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+---
+
+<aside class="calendar" aria-label={t(lang, "calendar.title")}>
+  <h2>{t(lang, "calendar.title")}</h2>
+  <Image src={calendar} alt="" width={246} widths={[246, 492]} sizes="246px" />
+  <p>{t(lang, "calendar.preview")}</p>
+</aside>
+
+<style>
+  .calendar {
+    width: 246px;
+    max-width: 100%;
+  }
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    color: var(--green);
+  }
+  img {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: var(--muted);
+    font-style: italic;
+  }
+</style>

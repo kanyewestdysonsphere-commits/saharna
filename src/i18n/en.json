@@ -174,5 +174,9 @@
     "nasterea": "Church of the Nativity of the Theotokos",
     "macarie": "Venerable Macarius",
     "relics": "The relics of Saint Macarie"
+  },
+  "calendar": {
+    "title": "Liturgical calendar",
+    "preview": "Preview: image of the calendar from calendar.ortodox.md"
   }
 }

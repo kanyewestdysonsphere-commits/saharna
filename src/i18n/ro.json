@@ -174,5 +174,9 @@
     "nasterea": "Biserica „Nașterea Maicii Domnului”",
     "macarie": "Cuviosul Macarie",
     "relics": "Moaștele Sfântului Macarie"
+  },
+  "calendar": {
+    "title": "Calendar liturgic",
+    "preview": "Previzualizare: imagine a calendarului de pe calendar.ortodox.md"
   }
 }
