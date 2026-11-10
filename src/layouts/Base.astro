@@ -17,7 +17,7 @@ type Props = {
   noindex?: boolean;
 };
 
-const { lang, path, title, description, available = langs, image, noindex } = Astro.props;
+const { lang, path, title, description, available = langs, image, noindex = import.meta.env.PUBLIC_NOINDEX === "1" } = Astro.props;
 const fullTitle = title ? `${title} · ${t(lang, "site.title")}` : t(lang, "site.title");
 const desc = description ?? t(lang, "site.description");
 const canonical = new URL(href(path, lang), site.url).href;
