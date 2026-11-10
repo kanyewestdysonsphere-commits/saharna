@@ -1,0 +1,26 @@
+---
+import type { Lang } from "@/i18n";
+import Base from "./Base.astro";
+
+type Props = {
+  lang: Lang;
+  path: string;
+  title: string;
+  lead?: string;
+  description?: string;
+  available?: readonly Lang[];
+  /** Use the wide column instead of the reading column. */
+  wide?: boolean;
+};
+const { lang, path, title, lead, description, available, wide } = Astro.props;
+---
+
+<Base {lang} {path} {title} description={description ?? lead} {available}>
+  <div class:list={[wide ? "container" : "narrow"]}>
+    <header class="page-head">
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </header>
+    <slot />
+  </div>
+</Base>

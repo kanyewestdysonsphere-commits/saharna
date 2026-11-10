@@ -1,0 +1,74 @@
+---
+import Page from "@/layouts/Page.astro";
+import { allLangs, langOf, t } from "@/i18n";
+import { mapLink, site, telHref } from "@/site";
+
+export const getStaticPaths = allLangs;
+
+const lang = langOf(Astro.params.lang);
+---
+
+<Page {lang} path="/contact/" title={t(lang, "page.contact")} lead={t(lang, "contact.lead")}>
+  <dl class="rows">
+    <dt>{t(lang, "contact.secretariat")}</dt>
+    <dd><a href={telHref(site.phones.secretariat)}>{site.phones.secretariat}</a></dd>
+
+    <dt>{t(lang, "contact.monastery")}</dt>
+    <dd><a href={telHref(site.phones.monastery)}>{site.phones.monastery}</a></dd>
+
+    <dt>{t(lang, "contact.guesthouse")}</dt>
+    <dd>
+      <a href={telHref(site.phones.guesthouse)}>{site.phones.guesthouse}</a>
+      <small>{t(lang, "contact.guesthouseHours")}</small>
+    </dd>
+
+    <dt>{t(lang, "contact.emailGeneral")}</dt>
+    <dd><a href={`mailto:${site.emails.info}`}>{site.emails.info}</a></dd>
+
+    <dt>{t(lang, "contact.secretariat")}</dt>
+    <dd><a href={`mailto:${site.emails.secretariat}`}>{site.emails.secretariat}</a></dd>
+
+    <dt>{t(lang, "contact.address")}</dt>
+    <dd><a href={mapLink} rel="noopener">{site.address[lang]}</a></dd>
+  </dl>
+</Page>
+
+<style>
+  .rows {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  dt,
+  dd {
+    margin: 0;
+  }
+  dt {
+    padding-top: 0.9rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  dd {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.3rem;
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  @media (min-width: 40rem) {
+    .rows {
+      grid-template-columns: 11rem 1fr;
+    }
+    dt,
+    dd {
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

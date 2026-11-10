@@ -1,0 +1,97 @@
+---
+import Page from "@/layouts/Page.astro";
+import { allLangs, langOf, t } from "@/i18n";
+import { pick, schedule } from "@/lib/schedule";
+
+export const getStaticPaths = allLangs;
+
+const lang = langOf(Astro.params.lang);
+---
+
+<Page {lang} path="/slujbe/" title={t(lang, "page.slujbe")} lead={t(lang, "schedule.lead")}>
+  <div class="days">
+    {
+      schedule.map((day) => (
+        <section class="day" data-day={day.key}>
+          <h2>{t(lang, day.label)}</h2>
+          {day.blocks.map((block) => (
+            <>
+              {block.title && <h3>{t(lang, block.title)}</h3>}
+              <dl>
+                {block.services.map((s) => (
+                  <>
+                    <dt>{s.time}</dt>
+                    <dd>
+                      {pick(s, "name", lang)}
+                      {pick(s, "note", lang) && <small>{pick(s, "note", lang)}</small>}
+                    </dd>
+                  </>
+                ))}
+              </dl>
+            </>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+  <p class="caveat">{t(lang, "schedule.caveat")}</p>
+</Page>
+
+<script>
+  // Mark today's column. The site is static, so "today" is worked out in the visitor's browser, in Moldovan time.
+  const names: Record<string, string> = { Mon: "monWed", Tue: "monWed", Wed: "monWed", Thu: "thu", Fri: "fri", Sat: "sat", Sun: "sun" };
+  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Europe/Chisinau" }).format(new Date());
+  document.querySelector(`[data-day="${names[weekday]}"]`)?.setAttribute("data-today", "");
+</script>
+
+<style>
+  .days {
+    display: grid;
+    gap: 1rem;
+  }
+  .day {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .day[data-today] {
+    border-color: var(--gold);
+    box-shadow: inset 4px 0 0 var(--gold);
+  }
+  h2 {
+    margin-bottom: 0.75rem;
+    color: var(--green);
+  }
+  h3 {
+    margin: 1rem 0 0.25rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+  }
+  dt {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  dd {
+    margin: 0;
+  }
+  small {
+    display: block;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .caveat {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+</style>

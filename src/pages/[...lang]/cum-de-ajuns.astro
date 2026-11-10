@@ -1,0 +1,57 @@
+---
+import Page from "@/layouts/Page.astro";
+import { allLangs, href, langOf, t } from "@/i18n";
+import { mapLink, site, telHref } from "@/site";
+
+export const getStaticPaths = allLangs;
+
+const lang = langOf(Astro.params.lang);
+const embed = `https://www.google.com/maps?q=${encodeURIComponent(site.coordinates)}&hl=${lang}&output=embed`;
+---
+
+<Page {lang} path="/cum-de-ajuns/" title={t(lang, "page.cum-de-ajuns")} lead={t(lang, "directions.lead")}>
+  <p class="actions">
+    <a class="btn primary" href={mapLink} rel="noopener">{t(lang, "directions.openMap")}</a>
+    <a class="btn" href={telHref(site.phones.secretariat)}>{t(lang, "directions.call")}</a>
+  </p>
+
+  <div class="routes stack">
+    <section class="card">
+      <h2>{t(lang, "directions.byBus")}</h2>
+      <p>{t(lang, "directions.busText")}</p>
+    </section>
+    <section class="card">
+      <h2>{t(lang, "directions.byCar")}</h2>
+      <p>{t(lang, "directions.byCarText")} <span translate="no">{site.coordinates.replace(",", ", ")}</span></p>
+    </section>
+  </div>
+
+  <iframe class="map" src={embed} title={t(lang, "home.mapTitle")} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <p class="next"><a href={href("/cazare/", lang)}>{t(lang, "page.cazare")} →</a></p>
+</Page>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  .card p {
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  .map {
+    width: 100%;
+    height: 22rem;
+    margin-top: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .next {
+    margin-top: 1.5rem;
+  }
+</style>

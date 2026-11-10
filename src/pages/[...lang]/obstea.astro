@@ -1,0 +1,75 @@
+---
+import Page from "@/layouts/Page.astro";
+import { allLangs, langOf, t } from "@/i18n";
+
+export const getStaticPaths = allLangs;
+
+const lang = langOf(Astro.params.lang);
+const years = [
+  { src: "/obstea/2012.webp", caption: t(lang, "obstea.y2012"), width: 1200, height: 800 },
+  { src: "/obstea/2013.webp", caption: t(lang, "obstea.y2013"), width: 1200, height: 795 },
+  { src: "/obstea/2014.webp", caption: t(lang, "obstea.y2014"), width: 1200, height: 800 },
+];
+---
+
+<Page {lang} path="/obstea/" title={t(lang, "page.obstea")} lead={t(lang, "obstea.lead")} wide>
+  <section class="abbot">
+    <img src="/obstea/staretul.webp" alt={t(lang, "obstea.abbotName")} width="502" height="900" loading="eager" />
+    <div>
+      <h2>{t(lang, "obstea.abbotTitle")}</h2>
+      <p class="name">{t(lang, "obstea.abbotName")}</p>
+      <p>{t(lang, "obstea.abbotNote")}</p>
+    </div>
+  </section>
+
+  <div class="years">
+    {
+      years.map((y) => (
+        <figure>
+          <img src={y.src} alt={y.caption} width={y.width} height={y.height} loading="lazy" />
+          <figcaption>{y.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</Page>
+
+<style>
+  .abbot {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+  .abbot img {
+    width: min(100%, 18rem);
+    border-radius: var(--radius);
+  }
+  .name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .years {
+    display: grid;
+    gap: 1.5rem;
+  }
+  figure {
+    margin: 0;
+  }
+  figure img {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .abbot {
+      grid-template-columns: 18rem 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

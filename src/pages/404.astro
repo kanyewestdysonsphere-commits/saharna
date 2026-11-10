@@ -1,0 +1,8 @@
+---
+import Page from "@/layouts/Page.astro";
+import { t } from "@/i18n";
+---
+
+<Page lang="ro" path="/404/" title={t("ro", "notFound.title")} lead={t("ro", "notFound.description")} available={["ro"]}>
+  <a class="btn primary" href="/">{t("ro", "notFound.home")}</a>
+</Page>

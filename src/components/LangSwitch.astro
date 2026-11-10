@@ -1,0 +1,49 @@
+---
+import { href, langNames, langs, type Lang } from "@/i18n";
+
+type Props = { lang: Lang; path: string; available: readonly Lang[] };
+const { lang, path, available } = Astro.props;
+const options = langs.filter((l) => available.includes(l));
+---
+
+{
+  options.length > 1 && (
+    <ul class="lang">
+      {options.map((l) => (
+        <li>
+          <a href={href(path, l)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
+            {langNames[l]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .lang {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+  }
+  a {
+    display: block;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius);
+    color: var(--on-green);
+    text-decoration: none;
+    opacity: 0.8;
+  }
+  a:hover {
+    opacity: 1;
+    background: rgb(255 255 255 / 0.1);
+    color: var(--on-green);
+  }
+  a[aria-current] {
+    opacity: 1;
+    background: rgb(255 255 255 / 0.16);
+  }
+</style>

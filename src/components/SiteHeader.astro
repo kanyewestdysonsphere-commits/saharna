@@ -1,0 +1,149 @@
+---
+import seal from "@/assets/seal.svg";
+import { href, t, type Lang } from "@/i18n";
+import { menu } from "@/lib/menu";
+import LangSwitch from "./LangSwitch.astro";
+
+type Props = { lang: Lang; path: string; available: readonly Lang[] };
+const { lang, path, available } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="bar container">
+    <a class="brand" href={href("/", lang)}>
+      <img src={seal.src} alt="" width="48" height="48" />
+      <span>{t(lang, "site.logo1")} {t(lang, "site.logo2")} {t(lang, "site.logo3")}</span>
+    </a>
+    <LangSwitch {lang} {path} {available} />
+    <details class="menu">
+      <summary>
+        <span class="open">{t(lang, "nav.menu")}</span>
+        <span class="close">{t(lang, "ui.close")}</span>
+      </summary>
+      <nav aria-label={t(lang, "nav.menu")}>
+        <div class="container groups">
+          {
+            menu.map((group) => (
+              <section>
+                <h2>{t(lang, group.label)}</h2>
+                <ul>
+                  {group.links.map((link) => (
+                    <li>
+                      <a href={href(link.path, link.path === "/posts/" ? "ro" : lang)} aria-current={Astro.url.pathname === href(link.path, lang) ? "page" : undefined}>
+                        {t(lang, link.label)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--green);
+    color: var(--on-green);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: var(--header-h);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-right: auto;
+    color: var(--on-green);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .brand img {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .brand span {
+    max-width: 8rem;
+  }
+  @media (min-width: 40rem) {
+    .brand span {
+      max-width: none;
+    }
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .close,
+  details[open] .open {
+    display: none;
+  }
+  details[open] .close {
+    display: inline;
+  }
+
+  nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--green-soft);
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.25);
+  }
+  .groups {
+    display: grid;
+    gap: 1.5rem 2rem;
+    padding-block: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #d9c48a;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: block;
+    padding: 0.3rem 0;
+    color: var(--on-green);
+    text-decoration: none;
+    font-size: 1.15rem;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    color: #fff;
+  }
+</style>

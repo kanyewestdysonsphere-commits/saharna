@@ -1,0 +1,23 @@
+---
+import { render } from "astro:content";
+import Page from "@/layouts/Page.astro";
+import { allLangs, langOf, langs } from "@/i18n";
+import { getPage, pageSlugs } from "@/lib/pages";
+
+/** Long-form pages from src/content/pages. Static pages with their own file (slujbe, contact…) take precedence. */
+export async function getStaticPaths() {
+  const slugs = await pageSlugs();
+  return slugs.flatMap((slug) => allLangs().map(({ params }) => ({ params: { ...params, slug } })));
+}
+
+const lang = langOf(Astro.params.lang);
+const { slug } = Astro.params;
+const { entry, bodyLang } = await getPage(slug!, lang);
+const { Content } = await render(entry);
+---
+
+<Page {lang} path={`/${slug}/`} title={entry.data.title} lead={entry.data.lead} available={langs}>
+  <div class="prose" lang={bodyLang}>
+    <Content />
+  </div>
+</Page>

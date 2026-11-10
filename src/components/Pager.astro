@@ -1,0 +1,61 @@
+---
+import { t } from "@/i18n";
+
+type Props = { page: number; pages: number; base: string };
+const { page, pages, base } = Astro.props;
+const url = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+
+// First, last, and two either side of the current page; gaps shown as an ellipsis.
+const shown = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 2);
+---
+
+{
+  pages > 1 && (
+    <nav class="pager" aria-label="Pagini">
+      {page > 1 && <a href={url(page - 1)} rel="prev">← {t("ro", "ui.newer")}</a>}
+      <ol>
+        {shown.map((n, i) => (
+          <>
+            {i > 0 && n - shown[i - 1]! > 1 && <li aria-hidden="true">…</li>}
+            <li>
+              <a href={url(n)} aria-current={n === page ? "page" : undefined}>{n}</a>
+            </li>
+          </>
+        ))}
+      </ol>
+      {page < pages && <a href={url(page + 1)} rel="next">{t("ro", "ui.older")} →</a>}
+    </nav>
+  )
+}
+
+<style>
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    margin-top: 2rem;
+    font-size: 1.05rem;
+  }
+  ol {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a,
+  li[aria-hidden] {
+    display: block;
+    min-width: 2.5rem;
+    padding: 0.4rem 0.5rem;
+    text-align: center;
+    border-radius: var(--radius);
+  }
+  a[aria-current] {
+    background: var(--green);
+    color: var(--on-green);
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import Page from "@/layouts/Page.astro";
+import { allLangs, langOf, t, type Key } from "@/i18n";
+import { site, telHref } from "@/site";
+
+export const getStaticPaths = allLangs;
+
+const lang = langOf(Astro.params.lang);
+const guide = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => t(lang, `pomelnic.guide${n}` as Key));
+---
+
+<Page {lang} path="/pomelnic/" title={t(lang, "pomelnic.title")} lead={t(lang, "pomelnic.lead")}>
+  <!-- The online form returns with its backend (see docs/decisions.md). Until then visitors write or call. -->
+  <div class="notice">
+    <p>{t(lang, "pomelnic.offline")}</p>
+    <p>
+      <a href={`mailto:${site.emails.secretariat}`}>{site.emails.secretariat}</a><br />
+      <a href={telHref(site.phones.secretariat)}>{site.phones.secretariat}</a>
+    </p>
+  </div>
+
+  <h2>{t(lang, "pomelnic.guideTitle")}</h2>
+  <div class="prose">
+    {guide.map((text) => <p lang="ro">{text}</p>)}
+  </div>
+</Page>
+
+<style>
+  .notice {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+  }
+  .notice p + p {
+    margin-top: 0.5rem;
+    font-size: 1.3rem;
+  }
+  h2 {
+    margin: 2.5rem 0 1rem;
+    color: var(--green);
+  }
+</style>

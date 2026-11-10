@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import { t } from "@/i18n";
+import { formatDate, getPosts } from "@/lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { title, excerpt, publishedAt, author, image, images, videos } = post.data;
+---
+
+<Base lang="ro" path={`/posts/${post.id}/`} {title} description={excerpt} available={["ro"]} image={image?.src}>
+  <article class="narrow">
+    <header class="page-head">
+      <p class="meta">
+        <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+        {author && <span> · {author}</span>}
+      </p>
+      <h1>{title}</h1>
+    </header>
+    {image && <Image src={image} alt="" widths={[600, 900, 1200]} sizes="(min-width: 46rem) 40rem, 100vw" class="lead-photo" loading="eager" />}
+    <div class="prose"><Content /></div>
+    {
+      videos.map((id) => (
+        <div class="video">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={title} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      ))
+    }
+    {
+      images.length > 0 && (
+        <div class="photos">
+          {images.map((photo) => (
+            <a href={photo.src} target="_blank" rel="noopener">
+              <Image src={photo} alt="" widths={[300, 600]} sizes="(min-width: 40rem) 13rem, 50vw" width={600} height={450} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      )
+    }
+    <nav class="siblings" aria-label={t("ro", "page.posts")}>
+      {newer ? <a href={`/posts/${newer.id}/`}>← {t("ro", "ui.newer")}</a> : <span />}
+      <a href="/posts/">{t("ro", "news.back")}</a>
+      {older ? <a href={`/posts/${older.id}/`}>{t("ro", "ui.older")} →</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .meta {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .page-head h1 {
+    margin-top: 0.25rem;
+  }
+  .lead-photo {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius);
+  }
+  .video {
+    margin-top: 1.5rem;
+    aspect-ratio: 16 / 9;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius);
+  }
+  .photos {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
+  .photos img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .siblings {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 3rem 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.05rem;
+  }
+</style>

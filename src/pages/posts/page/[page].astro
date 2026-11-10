@@ -1,0 +1,23 @@
+---
+import Pager from "@/components/Pager.astro";
+import PostList from "@/components/PostList.astro";
+import Page from "@/layouts/Page.astro";
+import { t } from "@/i18n";
+import { getPosts, postsPerPage } from "@/lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const pages = Math.ceil(posts.length / postsPerPage);
+  return Array.from({ length: pages - 1 }, (_, i) => {
+    const page = i + 2;
+    return { params: { page: String(page) }, props: { page, pages, posts: posts.slice((page - 1) * postsPerPage, page * postsPerPage) } };
+  });
+}
+
+const { page, pages, posts } = Astro.props;
+---
+
+<Page lang="ro" path={`/posts/page/${page}/`} title={`${t("ro", "page.posts")} · ${page}`} lead={t("ro", "news.subtitle")} available={["ro"]} wide>
+  <PostList {posts} />
+  <Pager {page} {pages} base="/posts/" />
+</Page>

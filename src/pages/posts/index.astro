@@ -1,0 +1,15 @@
+---
+import Pager from "@/components/Pager.astro";
+import PostList from "@/components/PostList.astro";
+import Page from "@/layouts/Page.astro";
+import { t } from "@/i18n";
+import { getPosts, postsPerPage } from "@/lib/posts";
+
+const posts = await getPosts();
+const pages = Math.ceil(posts.length / postsPerPage);
+---
+
+<Page lang="ro" path="/posts/" title={t("ro", "page.posts")} lead={t("ro", "news.subtitle")} available={["ro"]} wide>
+  <PostList posts={posts.slice(0, postsPerPage)} />
+  <Pager page={1} {pages} base="/posts/" />
+</Page>

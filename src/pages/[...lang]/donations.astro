@@ -1,0 +1,121 @@
+---
+import Page from "@/layouts/Page.astro";
+import { allLangs, href, langOf, t } from "@/i18n";
+import { site } from "@/site";
+
+export const getStaticPaths = allLangs;
+
+const lang = langOf(Astro.params.lang);
+const { bank } = site;
+const iban = bank.iban.replace(/(.{4})(?=.)/g, "$1 ");
+
+const rows = [
+  { label: t(lang, "donations.beneficiary"), value: bank.beneficiary },
+  { label: t(lang, "donations.bank"), value: bank.name },
+  { label: t(lang, "donations.fiscalCode"), value: bank.fiscalCode, copy: bank.fiscalCode },
+  { label: t(lang, "donations.swift"), value: bank.swift, copy: bank.swift },
+  { label: t(lang, "donations.iban"), value: iban, copy: bank.iban },
+  { label: t(lang, "donations.address"), value: bank.address[lang] },
+];
+---
+
+<Page {lang} path="/donations/" title={t(lang, "donations.title")} lead={t(lang, "donations.greeting")}>
+  <div class="stack">
+    <p>{t(lang, "donations.message")}</p>
+    <p>{t(lang, "donations.intro")}</p>
+  </div>
+
+  <h2>{t(lang, "donations.bankTitle")}</h2>
+  <dl class="bank">
+    {
+      rows.map((row) => (
+        <div>
+          <dt>{row.label}</dt>
+          <dd>
+            <span translate="no">{row.value}</span>
+            {row.copy && (
+              <button type="button" class="copy" data-copy={row.copy} data-done={t(lang, "ui.copied")} hidden>
+                {t(lang, "ui.copy")}
+              </button>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2>{t(lang, "donations.otherWays")}</h2>
+  <p class="actions">
+    <a class="btn primary" href={`https://${bank.paypal}`} rel="noopener" target="_blank">{t(lang, "donations.paypal")}</a>
+    <a class="btn" href={href("/pomelnic/", lang)}>{t(lang, "page.pomelnic")}</a>
+  </p>
+</Page>
+
+<script>
+  // The buttons appear only where the Clipboard API exists. Without it the text can still be selected by hand.
+  if (navigator.clipboard) {
+    document.querySelectorAll<HTMLButtonElement>("button.copy").forEach((button) => {
+      const label = button.textContent;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? "");
+          button.textContent = button.dataset.done ?? label;
+          setTimeout(() => (button.textContent = label), 2000);
+        } catch {
+          // permission denied; the value is still on screen
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  h2 {
+    margin: 2.5rem 0 1rem;
+    color: var(--green);
+  }
+  .bank {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .bank > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  dd {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+  }
+  .copy {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font: 700 0.9rem var(--font);
+    cursor: pointer;
+  }
+  .copy[hidden] {
+    display: none;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>
